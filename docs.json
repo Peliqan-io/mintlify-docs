@@ -397,51 +397,6 @@
   "description": "Peliqan.io - the trust layer for AI.",
   "redirects": [
     {
-      "source": "/low-code-python-data-apps/by-protocol-rest-webhooks-mqtt/mcp-model-context-protocol/build-a-remote-mcp-server-on-peliqan/build-a-custom-mcp-server-on-peliqan-with-oauth-and-azure-sso",
-      "destination": "/custom-mcp-with-o-auth",
-      "permanent": true
-    },
-    {
-      "source": "/connect-your-bi-or-db-tool/salesforce-crm-analytics",
-      "destination": "/salesforce-crm-analytics",
-      "permanent": true
-    },
-    {
-      "source": "/connect-your-bi-or-db-tool/dbeaver",
-      "destination": "/d-beaver",
-      "permanent": true
-    },
-    {
-      "source": "/metadata-data-model-semantic-model/building-a-star-schema",
-      "destination": "/star-schema",
-      "permanent": true
-    },
-    {
-      "source": "/reverse-etl/reverse-etl-preparation-checklist",
-      "destination": "/reverse-etl",
-      "permanent": true
-    },
-    {
-      "source": "/connect-your-bi-or-db-tool/beekeeper-studio",
-      "destination": "/beekeeper-studio",
-      "permanent": true
-    },
-    {
-      "source": "/connect-your-bi-or-db-tool/peliqan-and-n8n",
-      "destination": "/peliqan-and-n8n",
-      "permanent": true
-    },
-    {
-      "source": "/data-transformations/merge-data-from-multiple-similar-sources-eg-saas",
-      "destination": "/merge-similar-sources",
-      "permanent": true
-    },
-    {
-      "source": "/metadata-data-model-semantic-model/building-a-medallion-architecture",
-      "destination": "/medallion-architecture",
-      "permanent": true
-    },
-    {
       "source": "/odoo-getting-started-in-peliqan",
       "destination": "/low-code-python-data-apps/writeback-reverse-etl-data-sync/odoo",
       "permanent": true
