@@ -75,7 +75,7 @@ Print statements are written to the log file of each run, visible in Peliqan.
 
 ## Data warehouse, databases and tables
 
-## Connect to data warehouse or DB
+### Connect to data warehouse or DB
 
 ```python
 # Connect to e.g. a SQL Server, MySQL, Postgres DB added in Peliqan under "Connections"
@@ -91,7 +91,7 @@ rows = dbconn.fetch('db_name', 'schema_name', 'table_name')
 rows = dbconn.fetch(pq.DW_NAME, 'schema_name', 'table_name')
 ```
 
-## Read
+#### Read
 
 ```python
 rows = dbconn.fetch('db_name', 'schema_name', 'table_name')
@@ -112,19 +112,19 @@ df = dbconn.fetch('db_name', 'schema_name', 'table_name', df=True)
 # tz='UTC': timezone for datetimes
 ```
 
-## Insert
+#### Insert
 
 ```python
 dbconn.insert('db_name', 'schema_name', 'table_name', record_dict)
 ```
 
-## Update
+#### Update
 
 ```python
 dbconn.update('db_name', 'schema_name', 'table_name', 'row_pk_value', record_dict)
 ```
 
-## Upsert
+#### Upsert
 
 Inserts or updates based on the `row_pk_value`.
 
@@ -132,7 +132,7 @@ Inserts or updates based on the `row_pk_value`.
 dbconn.upsert('db_name', 'schema_name', 'table_name', 'row_pk_value', record_dict)
 ```
 
-## Write
+#### Write
 
 Write implements full ELT pipeline logic: cast to schema (if given), upsert (insert or update based on pk value), and creates table and columns if needed.
 
@@ -149,21 +149,21 @@ object_schema = {
 dbconn.write('schema_name', 'table_name', [{'id': 1, 'name': 'John'}], object_schema, pk='id')
 ```
 
-## Execute query
+#### Execute query
 
 ```python
 dbconn.execute('db_name', query='TRUNCATE TABLE schema_name.table_name')
 ```
 
-## Federated query engine Trino
+### Federated query engine Trino
 
-## Connect Trino
+#### Connect Trino
 
 ```python
 trinoconn = pq.trinoconnect()
 ```
 
-## Read
+#### Read
 
 ```python
 rows = trinoconn.fetch('db_or_catalog_name', 'schema_name', 'table_name')
@@ -232,19 +232,19 @@ More info:
 
 ## SFTP
 
-## Connect SFTP
+### Connect SFTP
 
 ```python
 sftpconn = pq.sftpconnect('connection_name')
 ```
 
-## List files
+### List files
 
 ```python
 result = sftpconn.dir('.')
 ```
 
-## Read file
+### Read file
 
 ```python
 result = sftpconn.read_file('./file.json')
@@ -254,7 +254,7 @@ result = sftpconn.read_file('./file.json')
 
 State is stored and maintained across app runs. For session-state (within the scope of a single run), use Streamlit’s session state: `st.session_state()`.
 
-## Get state
+### Get state
 
 ```python
 state = pq.get_state()
@@ -265,7 +265,7 @@ if not state:
 settings = state.get("settings", {})
 ```
 
-## Set state
+### Set state
 
 ```python
 new_state = {
@@ -275,7 +275,7 @@ new_state = {
 pq.set_state(new_state)
 ```
 
-## Sharing state between apps
+### Sharing state between apps
 
 Sharing state between two or more Data Apps running on Peliqan (e.g. in an orchestration pipeline):
 
@@ -324,21 +324,21 @@ Note: when running a Data App outside of Peliqan, by default `pq.get_state()` an
 
 ## Metadata
 
-## List databases
+### List databases
 
 ```python
 databases = pq.list_databases()
 st.json(databases)
 ```
 
-## List schemas
+### List schemas
 
 ```python
 schemas = pq.list_schemas(db_name)
 st.json(schemas)
 ```
 
-## List tables
+### List tables
 
 ```python
 databases = pq.list_databases()
@@ -347,56 +347,94 @@ for db in databases:
 		st.text(table['name'])
 ```
 
-## List scripts (data apps)
+### List scripts (data apps)
 
 ```python
 scripts = pq.list_scripts()
 st.json(scripts)
 ```
 
-## Get database
+### Get database
 
 ```python
 db_meta_data = pq.get_database(database_id=37734)
 st.json(db_meta_data)
 ```
 
-## Get schema
+### Get schema
 
 ```python
 schema_meta_data = pq.get_schema(schema_id=37734)
 st.json(db_meta_data)
 ```
 
-## Get table
+### Get table
 
 ```python
 table_meta_data = pq.get_table(table_id=37734)
 st.json(table_meta_data)
 ```
 
-## Get script
+### Get script
 
 ```python
 script_meta_data = pq.get_script(script_id=745)
 st.json(script_meta_data)
 ```
 
-## Update database
+### Update database metadata
 
 ```python
 db_meta_data = pq.update_database(database_id=1603, description="This is a database description.")
 st.json(db_meta_data)
 ```
 
-## Update schema
+### Update schema metadata
 
 ```python
 schema_meta_data = pq.update_schema(schema_id=1603, name="my_schema")
 st.json(schema_meta_data)
 ```
 
-## Add table
+### Update table metadata
+
+```python
+table_meta_data = pq.update_table(table_id=37734, description="This is a table description.")
+st.json(table_meta_data)
+```
+
+### Update field metadata
+
+```python
+field_meta_data = pq.update_field(field_id=829137, description="This is a field description.")
+st.json(field_meta_data)
+```
+
+## Refresh datamodel in Peliqan
+
+A refresh updates the metadata in Peliqan for a connected database or data warehouse, meaning getting an up to date list of e.g. tables in a database.
+
+### Refresh database
+
+```python
+pq.refresh_database(database_name = 'dw_12345', is_async = False)
+```
+
+### Refresh schema
+
+```python
+pq.refresh_schema(database_name = 'dw_12345', schema_name = 'CRM', is_async = False)
+```
+
+### Refresh table
+
+```python
+pq.refresh_table(database_name = 'dw_12345', schema_name = 'CRM', table_name = 'customers', is_async = False)
+```
+
+## Managing tables
+
+### Add table
 
 ```python
 dbconn = pq.dbconnect(pq.DW_NAME)
@@ -410,21 +448,9 @@ fields = {
 result = dbconn.create_table(db_name=pq.DW_NAME, schema_name='my_data', table_name='my_new_table', fields=fields, pk='id')
 ```
 
-## Update table
+## Managing Data Apps
 
-```python
-table_meta_data = pq.update_table(table_id=37734, description="This is a table description.")
-st.json(table_meta_data)
-```
-
-## Update field
-
-```python
-field_meta_data = pq.update_field(field_id=829137, description="This is a field description.")
-st.json(field_meta_data)
-```
-
-## Update script
+### Update script
 
 ```python
 script_meta_data = pq.update_script(script_id=745, name="Create and hydrate subaccount")
@@ -443,7 +469,7 @@ settings = {
 script_meta_data = pq.update_script(script_id=script_id, settings=settings)["settings"]["schedule_settings"]
 ```
 
-## Add script
+### Add script
 
 ```python
 pq.add_script(group_id=123, name='my_new_script', raw_script='...')
@@ -453,14 +479,14 @@ pq.add_script(group_name='Production data', name='my_new_script', raw_script='..
 
 run_mode supported values are STREAMLIT, API, SHELL.
 
-## Add or update a query
+### Add or update a query
 
 ```python
 pq.add_query(name='My query', query='SELECT * from odoo.accounts', as_view=False)
 pq.upsert_query(name='My query', query='SELECT * from odoo.accounts', schema_id=123)
 ```
 
-## Replicate a table or materialize a query
+### Replicate a table or materialize a query
 
 ```python
 # Example one-time replicate to built-in DWH
@@ -537,7 +563,7 @@ st.write(result)
 
 ## Pipelines
 
-## Run pipeline
+### Run pipeline
 
 Run pipeline for all active tables in the connection:
 
@@ -565,13 +591,13 @@ pq.run_pipeline(connection_name = 'Hubspot', tables = ["deals"], param1 = 100)
 
 Example where param1 is the “pagesize” in the connection form.
 
-## Get pipeline runs
+### Get pipeline runs
 
 ```python
 pq.get_pipeline_runs(source_connection_id)
 ```
 
-## Get pipeline logs
+### Get pipeline logs
 
 ```python
 pq.get_pipeline_logs(pipeline_run_id)
@@ -585,46 +611,28 @@ Store credential and other secrets securely (in Peliqan > Connections > Add conn
 pq.get_secret(secret_name_or_id)
 ```
 
-## Refresh
-
-A refresh updates the metadata in Peliqan for a connected database, meaning getting an up to date list of e.g. tables in a database.
-
-## Refresh database
-
-```python
-pq.refresh_database(database_name = 'dw_12345', is_async = False)
-```
-
-## Refresh schema
-
-```python
-pq.refresh_schema(database_name = 'dw_12345', schema_name = 'CRM', is_async = False)
-```
-
-## Refresh table
-
-```python
-pq.refresh_table(database_name = 'dw_12345', schema_name = 'CRM', table_name = 'customers', is_async = False)
-```
-
 ## Sub accounts
 
 Manage sub accounts from a parent (partner) account.
 
-## List sub accounts
+### List sub accounts
 
 ```python
 result = pq.list_subaccounts()
 ```
 
-## Get sub account
+### Get sub account details
+
+Returns information of a sub account. See also `pq.get_subaccount_instance()` below to get access to the sub account.
 
 ```python
 result = pq.get_subaccount(account_id=1234)
 result = pq.get_subaccount(external_id='1234124-134412')
+
+result = pq.get_subaccount_info(account_id=1234) # Only basic info
 ```
 
-## Add sub account
+### Add sub account
 
 ```python
 account_owner_details={
@@ -641,29 +649,25 @@ company_details={
 pq.add_subaccount(account_owner_details, company_details)
 ```
 
-## Get sub account pq instance
+### Get sub account pq instance
+
+Get a `pq` instance which provides access to a sub account (e.g. to manage a connection in that sub account). Note that the user credentials of the sub account _owner_ are used.
 
 ```python
 pq_sub_account = pq.get_subaccount_instance(account_id=1234)
 connections_in_sub_account = pq_sub_account.list_connections() # Example: get the connections in the sub account
 ```
 
-## Get sub account API token
+### Get sub account API token
 
 ```python
 result = pq.get_subaccount_token(account_id=1234)
 result = pq.get_subaccount_token(external_id='1234124-134412')
 ```
 
-## Get sub account info
-
-```python
-result = pq.get_subaccount_info(account_id=1234)
-```
-
 ## General
 
-## Generic API call to Peliqan backend
+### Generic API call to Peliqan backend
 
 Example update field (column) in table:
 
