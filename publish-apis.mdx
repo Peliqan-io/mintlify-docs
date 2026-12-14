@@ -185,3 +185,13 @@ The API key can be set in the `Authorization` header when calling your API endpo
           return {'status': 'ok', 'rows': rows}
   ```
 </Accordion>
+
+# API endpoint rate limits, request limits, concurrency and timeout
+
+Requests to your published API endpoints are limited to 60 requests per minute. This is per individual API endpoint.
+
+Maximum 12 requests can run in parallel per Peliqan account (across all API endpoints in the account).
+
+The maximum execution time of a single API request is 600 seconds. The request will timeout after 600 seconds.
+
+The payload of a request is limited to max. 100 MB in a POST body.
