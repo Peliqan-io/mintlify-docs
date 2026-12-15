@@ -6,7 +6,7 @@ description: "Define and publish custom API endpoints in Peliqan to share data w
 
 In Peliqan you can define and publish API endpoints, in order to share data with partners, customers etc.
 
-Note that these API endpoints can also be used to capture incoming webhook events. Alternatively you can use the [built-in webhook URL](/incoming-webhooks) for your account to capture incoming webhooks events.
+Note that these API endpoints can also be used to capture incoming webhook events. Alternatively you can use the [built-in webhook URL](/incoming-webhooks) for your account to capture incoming webhook events.
 
 ## Publishing an API endpoint
 
@@ -126,7 +126,7 @@ Below is an example API handler script, to implement your own authentication mec
 
 The **encryption key** (your secret to encrypt & decrypt API keys) can be stored in the Peliqan Secret Store and retrieved using `pq.get_secret("<connection_name>")`. Add a connection of type "Secret Store", set an encryption key as the value and give it a name e.g. "Encryption secret".
 
-You can add a new API key using the function `add_new_api_key()` from a separate script. Make sure to create a table named **api_keys** first (in schema **api_keys**), with an "id" column and a "api_key" (string) column.
+You can add a new API key using the function `add_new_api_key()` from a separate script. Make sure to create a table named **api_keys** first (in schema **api_keys**), with an "id" column and an "api_key" (string) column.
 
 The API key can be set in the `Authorization` header when calling your API endpoint. If a valid API key is used, the **api key id** will be retrieved. You can apply permissions based on the api key id before sending a response. For example you can filter data based on the api key id (row level permissions).
 
