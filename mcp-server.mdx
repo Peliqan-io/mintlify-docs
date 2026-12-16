@@ -113,7 +113,7 @@ Use one of the following MCP URLs:
   After saving, restart Claude Code. You should see **Peliqan** listed when you type `/mcp` in the chat.
 </Accordion>
 
-<Accordion title="Setup in Microsoft Copilot">
+<Accordion title="Setup in Microsoft Copilot (using an Agent in Copilot Studio)">
   Steps to add an MCP Server in Copilot:
 
   - Open Copilot Studio: [https://copilotstudio.microsoft.com](https://copilotstudio.microsoft.com)
@@ -170,22 +170,7 @@ Use one of the following MCP URLs:
   Go to Power Automate > More > Discover all > Custom connectors. This will show a list of all "Tools" of type MCP Server that were added to your Copilot agents in the past. Delete old connectors here.
 </Accordion>
 
-<Accordion title="Setup in Copilot in Visual Studio (VS Code)">
-  Open `mcp.json` (or create this file) in the .vscode folder under your Project root in VS Code and add this MCP configuration:
-
-  ```json
-  {
-    "servers": {
-      "peliqan": {
-        "type": "http",
-        "url": "https://mcp.eu.peliqan.io/mcp"
-      }
-    }
-  }
-  ```
-</Accordion>
-
-<Accordion title="Setup in MS 365 as Federated Connector">
+<Accordion title="Setup in Microsoft Copilot (via MS 365 Admin Center as Federated Connector)">
   # Create an OAuth app in your Peliqan account
 
   Ask [Peliqan Support](mailto:support@peliqan.io) to enable adding OAuth apps in your Peliqan account.
@@ -400,6 +385,21 @@ Use one of the following MCP URLs:
   </Info>
 
   Now you can use this source in Copilot.
+</Accordion>
+
+<Accordion title="Setup in Copilot in Visual Studio (VS Code)">
+  Open `mcp.json` (or create this file) in the .vscode folder under your Project root in VS Code and add this MCP configuration:
+
+  ```json
+  {
+    "servers": {
+      "peliqan": {
+        "type": "http",
+        "url": "https://mcp.eu.peliqan.io/mcp"
+      }
+    }
+  }
+  ```
 </Accordion>
 
 <Accordion title="Setup in other MCP Clients">
