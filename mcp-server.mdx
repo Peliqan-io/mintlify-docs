@@ -366,11 +366,17 @@ Use one of the following MCP URLs:
 
   ![12 Peliqan Authorize Access](/images/12-Peliqan-authorize-access.png "12 Peliqan Authorize Access")
 
+  <Info>
+    The above authorization is only for the admin. Every user will authorize using their own Peliqan user, when they add the Peliqan MCP connection in Copilot, and they will use their own credentials to access data and tools in Peliqan.
+  </Info>
+
   Next, click on Create to finalize the creation of the MCP Server in MS 365 Admin Center. Wait 1 minute. Check the status of the connector under "Your connectors":
 
   ![14 Connector Ready](/images/14-Connector-ready.png "14 Connector Ready")
 
   # Add a source in Copilot
+
+  The below steps are performed by each user in your organization, that needs access to the Peliqan MCP server.
 
   In Copilot go to Settings → Sources.
 
@@ -386,6 +392,12 @@ Use one of the following MCP URLs:
   Search for Peliqan MCP, click on "Connect".
 
   ![17 Connect](/images/17-Connect.png "17 Connect")
+
+  Click on "Continue to Peliqan MCP": this will open the Peliqan authorization screen. Login with your Peliqan account and authorize access.
+
+  <Info>
+    Each user will use their own Peliqan login to authorize access and each user will have their own permissions (based on the groups they belong to in Peliqan).
+  </Info>
 
   Now you can use this source in Copilot.
 </Accordion>
