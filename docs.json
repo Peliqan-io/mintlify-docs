@@ -595,6 +595,11 @@
       "source": "/low-code-python-data-apps/by-protocol-rest-webhooks-mqtt/mcp-model-context-protocol/peliqan-mcp-server",
       "destination": "/mcp-server",
       "permanent": true
+    },
+    {
+      "source": "/permission-layer-for-ai-agents",
+      "destination": "/row-level-security",
+      "permanent": true
     }
   ],
   "integrations": {
